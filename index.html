@@ -1120,6 +1120,22 @@
       white-space: nowrap;
     }
 
+    /* English labels are longer than the 48px Korean column */
+    html[lang="en"] .info-line {
+      grid-template-columns: 62px 1fr;
+    }
+
+    .contact-note {
+      margin: 2px 0 4px;
+      padding: 10px 13px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 12.8px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
     .link-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1139,6 +1155,11 @@
       font-weight: 700;
       color: var(--acorn);
       text-align: center;
+    }
+
+    /* With an odd number of buttons, the last one fills the row */
+    .link-grid > .link-btn:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
     }
 
     /* Naver Booking CTA */
@@ -1845,7 +1866,7 @@
       </div>
 
       <div class="faq-foot">
-        <p class="faq-more" data-i18n="faq_more">찾으시는 답이 없으시다면 아래로 편하게 연락 주세요.</p>
+        <p class="faq-more" data-i18n="faq_more">찾으시는 답이 없으시다면 아래로 편하게 연락 주세요. 수업 중에는 전화 상담이 어려우니, 가급적 카카오톡 메시지로 문의해 주세요.</p>
         <div class="faq-cta">
           <a class="btn btn-booking" href="https://booking.naver.com/booking/6/bizes/1098063" target="_blank" rel="noopener" data-i18n="book_btn">네이버 예약 바로가기 →</a>
           <a class="btn btn-soft" href="#contact" data-i18n="faq_btn">상담 문의하기</a>
@@ -1873,14 +1894,14 @@
         <div>
           <div class="info-line"><strong data-i18n="lbl_addr">주소</strong><span data-i18n="val_addr">인천 연수구 송도미래로11번길 27 A동 317호</span></div>
           <div class="info-line"><strong data-i18n="lbl_sub">지하철</strong><span data-i18n="val_sub">지식정보단지역 1번 출구 (도보 861m)</span></div>
-          <div class="info-line"><strong data-i18n="lbl_tel">전화</strong><span><a href="tel:050713488430" style="text-decoration: underline;">0507-1348-8430</a></span></div>
           <div class="info-line"><strong data-i18n="lbl_fac">편의</strong><span data-i18n="val_fac">예약 · 대기공간 · 단체 · 간편결제 · 건물 주차</span></div>
+
+          <div class="contact-note" data-i18n="con_call_note">💬 수업 중에는 전화 상담이 어려우니, 가급적 카카오톡 메시지로 문의해 주세요.</div>
 
           <div class="link-grid">
             <a class="link-btn" href="https://www.instagram.com/littleacorns_songdo/" target="_blank" rel="noopener" data-i18n="btn_ig">📸 인스타그램</a>
             <a class="link-btn" href="https://blog.naver.com/littleacorns_songdo" target="_blank" rel="noopener" data-i18n="btn_blog">📝 네이버 블로그</a>
             <a class="link-btn" href="https://linktr.ee/littleacorns2020" target="_blank" rel="noopener" data-i18n="btn_link">🌳 신청·문의 링크</a>
-            <a class="link-btn" href="tel:050713488430" data-i18n="btn_call">📞 전화 문의</a>
           </div>
         </div>
 
@@ -2055,20 +2076,19 @@
         faq_a7: 'Phonics and Reading are regular classes that follow a set curriculum twice a week, so joining starts with a short consultation—just let us know you are interested. For the Reading class, children need to be able to read.',
         faq_q8: 'Waiting lounge & parking',
         faq_a8: 'We have a waiting lounge, but it is not large. At busy times such as Saturday noon, please come with one guardian per child as a rule. Building parking is free for 3 hours.',
-        faq_more: 'Can’t find the answer you need? Get in touch below.',
+        faq_more: 'Can’t find the answer you need? Get in touch below. As phone calls are difficult during classes, please reach out via KakaoTalk message whenever possible.',
         faq_btn: 'Send an inquiry',
         con_title: 'Visit & Contact',
+        con_call_note: '💬 As phone calls are difficult during classes, please reach out via KakaoTalk message whenever possible.',
         lbl_addr: 'Address',
         val_addr: 'A-317, 27 Songdomirae-ro 11beon-gil, Yeonsu-gu, Incheon',
         lbl_sub: 'Subway',
         val_sub: 'Knowledge Info. Complex Stn Exit 1 (861m)',
-        lbl_tel: 'Phone',
         lbl_fac: 'Info',
         val_fac: 'Reservations · Waiting Lounge · Groups · Easy Pay · Parking',
         btn_ig: '📸 Instagram',
         btn_blog: '📝 Naver Blog',
         btn_link: '🌳 Apply / Inquiry',
-        btn_call: '📞 Call Us',
         book_btn: 'Book on Naver →',
         book_title: 'Book a Class on Naver',
         book_desc: 'New bookings for English P.E & Baking · check open seats for your date and time at a glance.',
