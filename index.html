@@ -968,6 +968,111 @@
       line-height: 1.6;
     }
 
+    /* FAQ */
+    .faq-list {
+      display: grid;
+      gap: 10px;
+      max-width: 780px;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .faq-item[open] {
+      border-color: color-mix(in srgb, var(--oak) 35%, var(--border));
+    }
+
+    .faq-item summary {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 15px 18px;
+      cursor: pointer;
+      list-style: none;
+      transition: background 0.15s;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary:hover {
+      background: var(--bg-soft);
+    }
+
+    .faq-item[open] summary:hover {
+      background: transparent;
+    }
+
+    .faq-q {
+      font-family: "Quicksand", "Pretendard", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--oak);
+      line-height: 1.6;
+      flex-shrink: 0;
+    }
+
+    .faq-qtext {
+      flex: 1;
+      min-width: 0;
+      font-size: 14.8px;
+      font-weight: 700;
+      color: var(--acorn);
+      line-height: 1.6;
+    }
+
+    .faq-chev {
+      flex-shrink: 0;
+      font-size: 11px;
+      color: var(--oak);
+      line-height: 1.9;
+      transition: transform 0.2s;
+    }
+
+    .faq-item[open] .faq-chev {
+      transform: rotate(180deg);
+    }
+
+    .faq-a {
+      margin: 0 18px;
+      padding: 13px 0 15px 20px;
+      border-top: 1px dashed var(--border);
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.72;
+    }
+
+    .faq-foot {
+      margin-top: 18px;
+      max-width: 780px;
+      text-align: center;
+    }
+
+    .faq-more {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .faq-cta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .faq-cta .btn {
+      font-size: 13px;
+      padding: 10px 16px;
+    }
+
     /* Location & Contact */
     .contact-card {
       background: var(--bg-card);
@@ -1036,6 +1141,62 @@
       text-align: center;
     }
 
+    /* Naver Booking CTA */
+    .btn-booking {
+      background: var(--sage);
+      color: var(--bg);
+      box-shadow: 0 4px 14px rgba(90, 107, 83, 0.22);
+    }
+
+    .book-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .book-banner-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .book-banner-eyebrow {
+      font-family: "Quicksand", "Pretendard", sans-serif;
+      font-size: 11.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--oak);
+      font-weight: 700;
+    }
+
+    .book-banner-title {
+      font-family: "NanumSquareRound", "Pretendard", sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--acorn);
+      letter-spacing: -0.01em;
+    }
+
+    .book-banner-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    @media (max-width: 560px) {
+      .book-banner .btn-booking {
+        width: 100%;
+      }
+    }
+
     footer {
       margin-top: 24px;
       padding: 24px 0 8px;
@@ -1062,6 +1223,7 @@
         <a href="#spaces" data-i18n="nav_spaces">교실</a>
         <a href="#schedule" data-i18n="nav_schedule">시간표</a>
         <a href="#tuition" data-i18n="nav_tuition">수강료</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
         <a href="#contact" data-i18n="nav_contact">오시는 길</a>
       </nav>
     </div>
@@ -1573,11 +1735,138 @@
       </div>
     </section>
 
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="sec-head">
+        <div class="sec-eyebrow">FAQ</div>
+        <h2 class="sec-title" data-i18n="faq_title">자주 묻는 질문</h2>
+        <p class="sec-desc" data-i18n="faq_desc">수업을 시작하기 전에 가장 많이 물어보시는 내용을 모았습니다.</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>
+            <span class="faq-q">Q</span>
+            <span class="faq-qtext" data-i18n="faq_q1">분리수업 및 참여 기준</span>
+            <span class="faq-chev" aria-hidden="true">▾</span>
+          </summary>
+          <div class="faq-a" data-i18n="faq_a1">
+            마미앤미(위드맘) 클래스를 제외한 모든 수업은 분리수업입니다. 36개월 이상, 엄마 없이 분리가 가능한 아이부터 참여할 수 있습니다. 단순히 분리만 되는 것이 아니라, 자리에 앉아 선생님 설명을 듣고 줄 서서 차례를 기다릴 수 있어야 합니다.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span class="faq-q">Q</span>
+            <span class="faq-qtext" data-i18n="faq_q2">회원권으로 들을 수 있는 수업</span>
+            <span class="faq-chev" aria-hidden="true">▾</span>
+          </summary>
+          <div class="faq-a" data-i18n="faq_a2">
+            영어체육과 베이킹 수업은 회원권으로 이용 가능합니다. 1회·4회·10회·20회권 중 원하시는 만큼 등록하실 수 있습니다.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span class="faq-q">Q</span>
+            <span class="faq-qtext" data-i18n="faq_q3">수업은 매주 참여해야 하나요?</span>
+            <span class="faq-chev" aria-hidden="true">▾</span>
+          </summary>
+          <div class="faq-a" data-i18n="faq_a3">
+            아니요. 영어체육·베이킹 회원권을 구매하시면 전용 예약 앱에 등록해 드리니, 원하시는 날짜와 시간에 자유롭게 예약해서 참여하시면 됩니다.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span class="faq-q">Q</span>
+            <span class="faq-qtext" data-i18n="faq_q4">체험 수업이 있나요?</span>
+            <span class="faq-chev" aria-hidden="true">▾</span>
+          </summary>
+          <div class="faq-a" data-i18n="faq_a4">
+            무료 또는 할인된 체험 이벤트는 따로 없습니다. 1회권으로 먼저 수업에 참여해 보신 뒤, 이용권 등록 여부를 결정하실 수 있습니다.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span class="faq-q">Q</span>
+            <span class="faq-qtext" data-i18n="faq_q9">방문 상담이 가능한가요?</span>
+            <span class="faq-chev" aria-hidden="true">▾</span>
+          </summary>
+          <div class="faq-a" data-i18n="faq_a9">
+            별도의 상담 공간이 마련되어 있지 않고, 수업 중에는 다른 아이들과 학부모님들이 함께 계셔서 방문 상담은 어렵습니다. 원하신다면 1회권으로 수업에 직접 참여해 보신 후 등록 여부를 결정하시는 것을 추천드립니다.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span class="faq-q">Q</span>
+            <span class="faq-qtext" data-i18n="faq_q5">영어를 못해도 상관없나요?</span>
+            <span class="faq-chev" aria-hidden="true">▾</span>
+          </summary>
+          <div class="faq-a" data-i18n="faq_a5">
+            영유를 다니거나 외국에 살다 온 아이들도 있지만, 영어를 처음 접하고 참여하는 아이들도 재미있게 잘 따라올 수 있도록 지도합니다. 놀이처럼 진행되는 수업이라 영어에 대한 부담 없이 시작하셔도 괜찮습니다.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span class="faq-q">Q</span>
+            <span class="faq-qtext" data-i18n="faq_q6">마미앤미(위드맘) 클래스는 언제부터 참여하나요?</span>
+            <span class="faq-chev" aria-hidden="true">▾</span>
+          </summary>
+          <div class="faq-a" data-i18n="faq_a6">
+            보통 24개월 이후~36개월 미만 아이들이 많지만, 36개월이 넘어도 분리가 어렵다면 참여 가능합니다. 4회 단위(18만 원)로 모집하며, 매주 월요일 오후 4시에 진행합니다.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span class="faq-q">Q</span>
+            <span class="faq-qtext" data-i18n="faq_q7">파닉스 · 리딩 수업은 어떻게 참여하나요?</span>
+            <span class="faq-chev" aria-hidden="true">▾</span>
+          </summary>
+          <div class="faq-a" data-i18n="faq_a7">
+            주 2회 정기수업으로 진도를 나가는 수업이라, 참여를 원하시면 별도 상담(체크)이 필요합니다. 리딩 수업은 글을 읽을 수 있어야 참여 가능합니다.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span class="faq-q">Q</span>
+            <span class="faq-qtext" data-i18n="faq_q8">대기공간과 주차 안내</span>
+            <span class="faq-chev" aria-hidden="true">▾</span>
+          </summary>
+          <div class="faq-a" data-i18n="faq_a8">
+            대기공간이 있으나 넓지 않아, 토요일 12시처럼 붐비는 시간에는 아이당 보호자 1분만 기본으로 방문해 주시길 부탁드립니다. 건물 주차는 3시간 무료입니다.
+          </div>
+        </details>
+      </div>
+
+      <div class="faq-foot">
+        <p class="faq-more" data-i18n="faq_more">찾으시는 답이 없으시다면 아래로 편하게 연락 주세요.</p>
+        <div class="faq-cta">
+          <a class="btn btn-booking" href="https://booking.naver.com/booking/6/bizes/1098063" target="_blank" rel="noopener" data-i18n="book_btn">네이버 예약 바로가기 →</a>
+          <a class="btn btn-soft" href="#contact" data-i18n="faq_btn">상담 문의하기</a>
+        </div>
+      </div>
+    </section>
+
     <!-- Location & Contact -->
     <section id="contact">
       <div class="sec-head">
         <div class="sec-eyebrow">Visit & Contact</div>
         <h2 class="sec-title" data-i18n="con_title">오시는 길 및 상담 문의</h2>
+      </div>
+
+      <div class="book-banner">
+        <div class="book-banner-copy">
+          <span class="book-banner-eyebrow">Naver Booking</span>
+          <strong class="book-banner-title" data-i18n="book_title">네이버 예약으로 수업 예약하기</strong>
+          <span class="book-banner-desc" data-i18n="book_desc">영어체육·베이킹 신규 수업 예약 · 원하는 날짜와 시간의 남은 자리를 바로 확인할 수 있어요.</span>
+        </div>
+        <a class="btn btn-booking" href="https://booking.naver.com/booking/6/bizes/1098063" target="_blank" rel="noopener" data-i18n="book_btn">네이버 예약 바로가기 →</a>
       </div>
 
       <div class="contact-card">
@@ -1745,6 +2034,29 @@
         p_320: '₩320,000',
         p_180_2: '₩180,000',
         tui_note2: '<strong>💡 Renewal Discount</strong><br />Renew before your pass runs out or continue immediately to save ₩5,000 (4x), ₩10,000 (10x), or ₩20,000 (20x). (Excludes Phonics & Mommy & Me)',
+        nav_faq: 'FAQ',
+        faq_title: 'Frequently Asked Questions',
+        faq_desc: 'The questions parents ask us most before their first class.',
+        faq_q1: 'Drop-off classes & readiness',
+        faq_a1: 'Every class except the Mom & Me class is a drop-off class. Children can join from 36 months once they are ready to be apart from Mom. Being ready means more than simply separating—they should be able to sit and listen to the teacher, and to line up and wait their turn.',
+        faq_q2: 'Which classes can I use my pass for?',
+        faq_a2: 'English P.E and Baking can both be used with class passes. Choose from 1, 4, 10 or 20 sessions.',
+        faq_q3: 'Do we have to come every week?',
+        faq_a3: 'No. When you buy an English P.E or Baking pass, we register you on our booking app, so you can book whichever date and time suits you and join then.',
+        faq_q4: 'Do you offer trial classes?',
+        faq_a4: 'We don’t run free or discounted trial events. You are welcome to join a class first with a single-session pass, then decide whether to sign up for a full pass.',
+        faq_q9: 'Can we visit for a consultation?',
+        faq_a9: 'We don’t have a separate consultation room, and during class hours other children and parents are with us, so in-person consultations are difficult to arrange. If you would like, we recommend joining a class first with a single-session pass, then deciding whether to register.',
+        faq_q5: 'My child doesn’t speak English yet—is that okay?',
+        faq_a5: 'Some children come from English kindergartens or have lived abroad, and some meet English here for the first time. Our classes are led through play, so first-timers follow along happily—there is no pressure to start with English already in place.',
+        faq_q6: 'When can my child join the Mom & Me class?',
+        faq_a6: 'Most children are between 24 and 36 months, but children over 36 months who are not yet ready to separate are welcome too. Classes are recruited in blocks of 4 sessions (₩180,000) and run every Monday at 4:00 PM.',
+        faq_q7: 'How do we join Phonics or Reading?',
+        faq_a7: 'Phonics and Reading are regular classes that follow a set curriculum twice a week, so joining starts with a short consultation—just let us know you are interested. For the Reading class, children need to be able to read.',
+        faq_q8: 'Waiting lounge & parking',
+        faq_a8: 'We have a waiting lounge, but it is not large. At busy times such as Saturday noon, please come with one guardian per child as a rule. Building parking is free for 3 hours.',
+        faq_more: 'Can’t find the answer you need? Get in touch below.',
+        faq_btn: 'Send an inquiry',
         con_title: 'Visit & Contact',
         lbl_addr: 'Address',
         val_addr: 'A-317, 27 Songdomirae-ro 11beon-gil, Yeonsu-gu, Incheon',
@@ -1757,6 +2069,9 @@
         btn_blog: '📝 Naver Blog',
         btn_link: '🌳 Apply / Inquiry',
         btn_call: '📞 Call Us',
+        book_btn: 'Book on Naver →',
+        book_title: 'Book a Class on Naver',
+        book_desc: 'New bookings for English P.E & Baking · check open seats for your date and time at a glance.',
         footer: 'LITTLE ACORNS · English Activity Centre · From tiny acorns, beautiful journeys begin'
       }
     };
